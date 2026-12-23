@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Student Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Student Task Manager</div>
+        <div class="nav-links">
+            <span class="nav-user">Hello, <strong>{{ user_name }}</strong></span>
+            <button id="logoutBtn" class="btn btn-outline btn-sm">Log Out</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Summary Counts -->
+        <section class="stats-grid" aria-label="Task summary">
+            <div class="stat-card">
+                <span class="stat-label">Total Tasks</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat-card stat-pending">
+                <span class="stat-label">Pending</span>
+                <span class="stat-value" id="pendingCount">0</span>
+            </div>
+            <div class="stat-card stat-completed">
+                <span class="stat-label">Completed</span>
+                <span class="stat-value" id="completedCount">0</span>
+            </div>
+        </section>
+
+        <!-- Add New Task Form -->
+        <section class="card add-task-card">
+            <h2>Add New Task</h2>
+            <div id="dashboardMessage" class="alert hidden"></div>
+            <form id="addTaskForm" class="task-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="taskTitle">Task Title</label>
+                        <input type="text" id="taskTitle" placeholder="e.g. Complete Biology Lab Report" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">Description (optional)</label>
+                    <textarea id="taskDescription" rows="2" placeholder="Add notes, due date, or details..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+        </section>
+
+        <!-- Filter & Task List -->
+        <section class="tasks-section">
+            <div class="tasks-header">
+                <h2>Your Tasks</h2>
+                <div class="filter-group" role="group" aria-label="Filter tasks">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <button class="filter-btn" data-filter="Pending">Pending</button>
+                    <button class="filter-btn" data-filter="Completed">Completed</button>
+                </div>
+            </div>
+
+            <div id="tasksList" class="tasks-grid">
+                <!-- Task cards rendered here by dashboard.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Edit Task Modal -->
+    <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="modal-backdrop" id="editModalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="editModalTitle">Edit Task</h3>
+                <button type="button" class="modal-close" id="closeEditModal" aria-label="Close">&times;</button>
+            </div>
+            <form id="editTaskForm" novalidate>
+                <input type="hidden" id="editTaskId">
+                <div class="form-group">
+                    <label for="editTaskTitle">Task Title</label>
+                    <input type="text" id="editTaskTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTaskDescription">Description</label>
+                    <textarea id="editTaskDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editTaskStatus">Status</label>
+                    <select id="editTaskStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

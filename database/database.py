@@ -189,6 +189,49 @@ def get_all_tasks(user_id, db_path=DB_PATH):
             conn.close()
 
 
+def update_task(task_id, user_id, title, description="", status=None, db_path=DB_PATH):
+    """
+    Update a task's title, description, and optionally status for a specific user.
+    Returns True if a task was updated, False otherwise.
+    """
+    if status is not None and status not in VALID_STATUSES:
+        print(f"Invalid status '{status}'. Must be one of {VALID_STATUSES}.")
+        return False
+
+    conn = None
+    try:
+        conn = get_connection(db_path)
+        cursor = conn.cursor()
+
+        if status is not None:
+            cursor.execute(
+                """
+                UPDATE tasks
+                SET title = ?, description = ?, status = ?
+                WHERE id = ? AND user_id = ?;
+                """,
+                (title, description, status, task_id, user_id),
+            )
+        else:
+            cursor.execute(
+                """
+                UPDATE tasks
+                SET title = ?, description = ?
+                WHERE id = ? AND user_id = ?;
+                """,
+                (title, description, task_id, user_id),
+            )
+
+        conn.commit()
+        return cursor.rowcount > 0
+    except sqlite3.Error as e:
+        print(f"Database error in update_task: {e}")
+        return False
+    finally:
+        if conn:
+            conn.close()
+
+
 def update_task_status(task_id, user_id, status, db_path=DB_PATH):
     """
     Update the status of a task belonging to a specific user.
